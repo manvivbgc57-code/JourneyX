@@ -1,0 +1,388 @@
+/* JourneyX Light Travel Theme - final UI overrides */
+:root{
+  --jx-sky:#38bdf8;
+  --jx-blue:#3b82f6;
+  --jx-indigo:#6366f1;
+  --jx-purple:#8b5cf6;
+  --jx-ink:#24324a;
+  --jx-muted:#64748b;
+  --jx-white:#ffffff;
+  --jx-soft:#f6fbff;
+  --jx-soft-blue:#eaf7ff;
+  --jx-soft-purple:#f1edff;
+  --jx-border:#cfe6f7;
+  --jx-shadow:0 12px 32px rgba(59,130,246,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body,#root{font-family:"Times New Roman",Times,serif!important;background:linear-gradient(180deg,#fafdff 0%,#f5f9ff 52%,#faf8ff 100%)!important;color:var(--jx-ink)!important;font-size:16px}
+button,input,select,textarea{font-family:"Times New Roman",Times,serif!important;font-size:16px!important}
+button,a{cursor:pointer}
+
+/* universal motion */
+@keyframes jxEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes jxGlow{0%,100%{box-shadow:0 8px 22px rgba(59,130,246,.10)}50%{box-shadow:0 12px 30px rgba(139,92,246,.20)}}
+@keyframes jxGradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.page,.section,.form-page,.content{animation:jxEnter .5s ease both}
+
+/* Navbar: stable 3-column layout, stays on one line when zoomed */
+.navbar{
+  width:100%!important;min-height:66px!important;height:auto!important;
+  padding:8px clamp(16px,3vw,42px)!important;
+  display:grid!important;grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr)!important;
+  align-items:center!important;gap:12px!important;overflow:visible!important;
+  background:rgba(255,255,255,.96)!important;
+  border-bottom:2px solid #d8edfb!important;
+  box-shadow:0 5px 22px rgba(59,130,246,.09)!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.navbar:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,#38bdf8,#3b82f6,#8b5cf6,#38bdf8);background-size:250% 100%;animation:jxGradient 6s ease infinite}
+.navbar .logo{justify-self:start!important;color:#2852a6!important;font-family:"Times New Roman",Times,serif!important;font-size:21px!important;font-weight:700!important;padding:7px 0!important;line-height:1!important}
+.navbar .logo span{color:#7c4dce!important}
+.navlinks{grid-column:2;display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important}
+.navlinks button,.nav-auth button{color:#40516b!important;background:transparent!important;border:1px solid transparent!important;border-radius:9px!important;padding:8px 10px!important;font-weight:700!important;line-height:1.1!important;white-space:nowrap!important}
+.navlinks button:hover{color:#245fba!important;background:#edf8ff!important;border-color:#cce9fb!important;transform:translateY(-2px);box-shadow:0 7px 16px rgba(59,130,246,.10)}
+.nav-custom-trip{color:#5d45b6!important;background:#f2edff!important;border-color:#ddd1ff!important}
+.nav-auth{grid-column:3;justify-self:end;display:flex!important;align-items:center!important;gap:7px!important}
+.nav-auth .login-btn{color:#2f6dbd!important;background:#edf8ff!important;border:1px solid #a9d9f5!important}
+.nav-auth .signup-btn{color:#3151a5!important;background:linear-gradient(135deg,#e5f5ff,#eee8ff)!important;border:1px solid #c9dcff!important}
+.nav-auth button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(99,102,241,.14);filter:none!important}
+.menu{display:none!important;color:#355fa8!important}
+
+/* light buttons everywhere */
+button,.primary,.primary-btn,.auth-submit,.detail-button,.search-box button,.outline,.secondary,.danger,.pay-option,.admin-btn{
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease,color .2s ease,filter .2s ease!important;
+}
+button:hover,.primary:hover,.primary-btn:hover,.auth-submit:hover,.detail-button:hover,.search-box button:hover,.outline:hover,.secondary:hover,.danger:hover,.pay-option:hover,.admin-btn:hover{transform:translateY(-2px);filter:none!important}
+button:active,.primary:active,.primary-btn:active,.auth-submit:active,.detail-button:active,.search-box button:active,.outline:active,.secondary:active,.danger:active,.pay-option:active,.admin-btn:active{transform:translateY(1px) scale(.98)!important}
+.primary,.primary-btn,.auth-submit,.search-box button{color:#3156a9!important;background:linear-gradient(135deg,#dff4ff,#eae4ff)!important;border:1px solid #c8ddf7!important;box-shadow:0 8px 20px rgba(59,130,246,.12)!important}
+.outline,.secondary,.admin-btn{color:#3964ad!important;background:#f7fcff!important;border:1px solid #c8e2f5!important}
+.danger{color:#b65b69!important;background:#fff1f3!important;border:1px solid #f5cfd7!important}
+
+/* cards and surfaces */
+.card,.destination-card,.detail-panel,.form-card,.contact-card,.about-card,.booking-card,.profile-card,.content-card,.ticket{
+  background:rgba(255,255,255,.96)!important;border:1px solid var(--jx-border)!important;border-radius:16px!important;box-shadow:var(--jx-shadow)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:jxEnter .55s ease both;
+}
+.card:hover,.destination-card:hover,.detail-panel:hover,.form-card:hover,.contact-card:hover,.about-card:hover,.booking-card:hover,.profile-card:hover,.content-card:hover,.ticket:hover{transform:translateY(-6px)!important;box-shadow:0 20px 42px rgba(59,130,246,.15)!important;border-color:#a9d9f5!important}
+
+/* textboxes: visible hover/focus motion */
+input,textarea,select{background:#fff!important;color:#24324a!important;border:1px solid #c9dfee!important;border-radius:10px!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease!important}
+input:hover,textarea:hover,select:hover{border-color:#8bcaf0!important;background:#fbfeff!important;transform:translateY(-1px);box-shadow:0 7px 18px rgba(59,130,246,.09)!important}
+input:focus,textarea:focus,select:focus{outline:none!important;border-color:#7b74ed!important;background:#fff!important;transform:translateY(-1px);box-shadow:0 0 0 4px rgba(99,102,241,.12),0 9px 22px rgba(99,102,241,.10)!important}
+
+/* headings and common text */
+h1,h2,h3,h4,h5,h6{font-family:"Times New Roman",Times,serif!important;color:#263b61!important}
+p,li,label,span,td,th{font-family:"Times New Roman",Times,serif!important}
+.section h2{color:#2d4e8c!important}
+
+/* footer */
+.footer{background:linear-gradient(135deg,#eaf7ff 0%,#eef1ff 52%,#f4ecff 100%)!important;color:#36527f!important;border-top:1px solid #d5e8f8!important;box-shadow:0 -8px 28px rgba(59,130,246,.06)!important}
+.footer a,.footer button{color:#3e5da0!important}
+.footer a:hover,.footer button:hover{color:#7049bd!important;transform:translateY(-2px)}
+
+@media(max-width:1050px){.navbar{grid-template-columns:minmax(125px,1fr) auto minmax(125px,1fr)!important;padding-inline:14px!important}.navlinks button,.nav-auth button{padding-inline:7px!important;font-size:14px!important}}
+@media(max-width:850px){.navbar{grid-template-columns:1fr auto!important}.navlinks{display:none!important}.nav-auth{grid-column:2}.menu{display:block!important;grid-column:3;grid-row:1}}
+@media(max-width:520px){.navbar{grid-template-columns:1fr auto!important;min-height:60px!important}.navbar .logo{font-size:18px!important}.nav-auth button{padding:7px 8px!important;font-size:14px!important}}
+
+/* ===== AUTH + NAV FINAL VISUAL FIX ===== */
+.login-auth .auth-card.form-card,
+.signup-auth .auth-card.form-card{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.34)!important;box-shadow:0 28px 70px rgba(5,25,60,.25),inset 0 1px 0 rgba(255,255,255,.22)!important;backdrop-filter:blur(10px) saturate(125%)!important;-webkit-backdrop-filter:blur(10px) saturate(125%)!important}
+.login-auth .auth-card.form-card:hover,
+.signup-auth .auth-card.form-card:hover{transform:none!important;box-shadow:0 28px 70px rgba(5,25,60,.25),inset 0 1px 0 rgba(255,255,255,.22)!important}
+
+/* Navigation items use the same soft button language as the rest of JourneyX. */
+.navbar{grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr)!important;align-items:center!important;min-height:70px!important;padding:7px clamp(16px,3vw,42px)!important;background:rgba(248,252,255,.94)!important;border-bottom:1px solid #d8eafa!important}
+.navbar .logo{justify-self:start!important;align-self:center!important;display:inline-flex!important;align-items:center!important;height:42px!important;padding:8px 12px!important;border-radius:12px!important;background:linear-gradient(135deg,#e8f8ff,#f0ebff)!important;border:1px solid #cde3f6!important;box-shadow:0 7px 18px rgba(59,130,246,.08)!important}
+.navlinks{grid-column:2!important;align-self:center!important;justify-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-width:max-content!important;overflow:visible!important}
+.navlinks button,.nav-auth button{height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;color:#355b8e!important;background:linear-gradient(135deg,#f4fbff,#f3efff)!important;border:1px solid #d2e4f4!important;border-radius:10px!important;padding:7px 11px!important;font-size:16px!important;font-weight:bold!important;box-shadow:0 5px 13px rgba(59,130,246,.07)!important;white-space:nowrap!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,color .22s ease,background .22s ease!important}
+.navlinks button:hover,.nav-auth button:hover{color:#3153a0!important;background:linear-gradient(135deg,#e7f8ff,#ece5ff)!important;border-color:#a9d9f5!important;transform:translateY(-3px)!important;box-shadow:0 11px 22px rgba(79,70,229,.13)!important}
+.nav-custom-trip{color:#5745ad!important;background:linear-gradient(135deg,#e6f8ff,#eee7ff)!important;border-color:#cfd5f5!important}
+.nav-auth{grid-column:3!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:8px!important;white-space:nowrap!important}
+.nav-auth .login-btn{color:#2e679f!important;background:linear-gradient(135deg,#eaf9ff,#f2f7ff)!important;border-color:#9fd4ef!important}
+.nav-auth .signup-btn{color:#fff!important;background:linear-gradient(135deg,#55c9f1,#5c7ee5 55%,#9169e7)!important;border-color:#a9c9f3!important;box-shadow:0 8px 18px rgba(79,70,229,.16)!important}
+.nav-auth .signup-btn:hover{color:#fff!important}
+@media(max-width:1180px){.navlinks button,.nav-auth button{font-size:14px!important;padding-inline:8px!important}.navbar{grid-template-columns:minmax(125px,1fr) auto minmax(125px,1fr)!important}}
+@media(max-width:900px){.navbar{grid-template-columns:auto auto!important;justify-content:space-between!important}.navlinks{display:none!important}.nav-auth{grid-column:2!important;justify-self:end!important}.menu{display:block!important}}
+
+/* ===== ABSOLUTE FINAL USER UI OVERRIDES ===== */
+.navbar{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:10px!important;min-height:64px!important;padding:7px clamp(12px,2vw,26px)!important;
+  background:rgba(255,255,255,.97)!important;border-bottom:2px solid #d9efff!important;
+  box-shadow:0 7px 24px rgba(59,130,246,.10)!important;overflow:visible!important;
+}
+.navbar .logo{flex:0 0 auto!important;margin-right:2px!important;font-size:20px!important;padding:7px 5px!important;justify-self:auto!important}
+.navlinks{flex:0 1 auto!important;grid-column:auto!important;justify-content:flex-start!important;overflow:visible!important;gap:3px!important}
+.navlinks button,.nav-auth button{font-size:15px!important;padding:8px 9px!important}
+.nav-auth{flex:0 0 auto!important;grid-column:auto!important;justify-self:auto!important;margin-left:2px!important;display:flex!important;gap:7px!important}
+.nav-auth .login-btn,.nav-auth .signup-btn{padding:8px 12px!important}
+
+/* Light animated dashboard */
+.dashboard{min-height:calc(100vh - 130px);display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;padding-top:28px;padding-bottom:45px;animation:jxEnter .55s ease both}
+.dash-menu{align-self:start;position:sticky;top:18px;padding:16px;border:1px solid #cfe6f7;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,248,255,.92));box-shadow:0 18px 45px rgba(59,130,246,.10)}
+.dash-menu h3{margin:2px 0 14px;padding:0 4px;color:#31537c;font-size:18px}
+.dash-menu button{width:100%;display:block;text-align:left;border:1px solid transparent;background:transparent;color:#506985;border-radius:12px;padding:11px 12px;margin:6px 0;font-weight:700;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease,border-color .22s ease}
+.dash-menu button:hover{transform:translateX(4px);color:#3d55a5;background:linear-gradient(135deg,#e9f8ff,#f0eaff);border-color:#c8e3f7;box-shadow:0 9px 20px rgba(79,70,229,.10)}
+.dash-menu button.active{color:#315aa0;background:linear-gradient(135deg,#dff5ff,#e9e4ff);border-color:#b9daf2;box-shadow:0 10px 22px rgba(79,70,229,.13)}
+.dash-content{min-width:0}.dash-content .section-head{margin-bottom:16px}.dash-content .section-head h2{margin:5px 0 0;color:#29486f;font-size:30px}
+.dash-content .form-card{border-radius:22px!important;background:rgba(255,255,255,.90)!important;border:1px solid #d4e8f8!important;box-shadow:0 18px 48px rgba(59,130,246,.09)!important}
+.booking-row{display:flex;align-items:flex-start;gap:14px;margin-top:12px;padding:17px;border:1px solid #d9eaf7;border-radius:17px;background:linear-gradient(135deg,#fbfeff,#f7f4ff);box-shadow:0 8px 22px rgba(59,130,246,.06);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;animation:jxEnter .35s ease both}
+.booking-row:hover{transform:translateY(-4px);border-color:#b9d8f1;box-shadow:0 17px 34px rgba(79,70,229,.12)}
+.booking-row .muted{color:#687c96;font-size:14px;line-height:1.55;margin-top:4px}.booking-row .price{color:#4f5fc1;font-weight:800;margin-top:7px}
+.badge{flex:0 0 auto;border-radius:999px;padding:7px 11px;color:#4a5daa;background:linear-gradient(135deg,#e8f8ff,#eee8ff);border:1px solid #c9ddf4;font-size:13px;font-weight:800;box-shadow:0 5px 14px rgba(79,70,229,.08)}
+.empty{padding:30px 16px;text-align:center;color:#72849a;background:#f7fbff;border:1px dashed #cfe1f1;border-radius:15px}
+
+/* Light Custom Trip hero */
+.custom-trip-page{background:linear-gradient(180deg,#f5fbff 0%,#f8f5ff 100%)!important}
+.custom-hero{color:#2d4f77!important;background:radial-gradient(circle at 85% 20%,rgba(56,189,248,.22),transparent 25%),radial-gradient(circle at 15% 90%,rgba(139,92,246,.14),transparent 28%),linear-gradient(135deg,#e9f8ff,#eef2ff 58%,#f5edff)!important;border:1px solid #cce4f6!important;box-shadow:0 20px 48px rgba(59,130,246,.11)!important}
+.custom-hero h1{color:#294d78!important}.custom-hero p{color:#637994!important}.custom-hero-badge{color:#5361ae!important;background:rgba(255,255,255,.60)!important;border:1px solid #cbdcf2!important;box-shadow:0 8px 18px rgba(79,70,229,.08)}
+
+/* Less side whitespace on Home */
+.hero-content{width:min(1280px,calc(100% - 54px))!important}.home-destinations{width:min(1280px,calc(100% - 54px))!important;margin-inline:auto}
+
+@media(max-width:1180px){.navbar{gap:6px!important;padding-inline:10px!important}.navlinks button,.nav-auth button{font-size:14px!important;padding:7px!important}.navbar .logo{font-size:18px!important}}
+@media(max-width:920px){.navbar{display:grid!important;grid-template-columns:auto 1fr auto!important;gap:8px!important}.navlinks{display:none!important}.nav-auth{margin-left:auto!important;justify-self:end!important}.menu{display:block!important}}
+@media(max-width:800px){.dashboard{grid-template-columns:1fr;gap:16px}.dash-menu{position:relative;top:auto;display:flex;gap:7px;overflow:auto;padding:10px}.dash-menu h3{display:none}.dash-menu button{width:auto;min-width:max-content;margin:0}}
+@media(max-width:560px){.booking-row{flex-direction:column}.badge{align-self:flex-start}}
+@media(max-width:600px){.hero-content,.home-destinations{width:calc(100% - 28px)!important}}
+
+
+/* HOME HERO ONLY: Maldives image belongs below the navbar, never in the header. */
+.navbar,.navbar-group,.navgroup{background:rgba(255,255,255,.97)!important;background-image:none!important;}
+.hero{background-image:linear-gradient(90deg,rgba(5,12,28,.60),rgba(8,22,45,.32) 50%,rgba(8,22,45,.12)),url("./assets/maldives-bg.png")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;}
+
+/* ===== EXTRA UI + MICRO-INTERACTIONS ACROSS USER PANEL ===== */
+button,.primary,.outline,.navlinks button,.nav-auth button{position:relative;overflow:hidden;transition:transform .24s ease,box-shadow .24s ease,background .24s ease,border-color .24s ease,color .24s ease!important}
+button:active,.primary:active,.outline:active{transform:scale(.96)!important}
+button::after,.primary::after,.outline::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.32) 48%,transparent 70%);transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
+button:hover::after,.primary:hover::after,.outline:hover::after{transform:translateX(120%)}
+input,select,textarea{transition:transform .23s ease,box-shadow .23s ease,border-color .23s ease,background .23s ease!important}
+input:hover,select:hover,textarea:hover{border-color:#a9d9f5!important;box-shadow:0 8px 22px rgba(59,130,246,.10)!important}
+input:focus,select:focus,textarea:focus{transform:translateY(-2px)!important;border-color:#8bbcf0!important;box-shadow:0 0 0 4px rgba(99,102,241,.09),0 12px 26px rgba(59,130,246,.12)!important;outline:none!important}
+.form-card,.card,.detail-panel,.booking-card,.contact-card,.about-card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease!important}
+.form-card:hover,.contact-card:hover,.about-card:hover{box-shadow:0 22px 48px rgba(59,130,246,.12)!important}
+.navbar .logo{transition:transform .28s ease,box-shadow .28s ease!important}.navbar .logo:hover{transform:translateY(-2px) scale(1.02)!important;box-shadow:0 12px 25px rgba(59,130,246,.14)!important}
+.page-transition{animation:jxPageEnter .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes jxPageEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== FINAL SOFT-LUX UI: replace plain white areas with attractive travel surfaces ===== */
+body,#root{background:radial-gradient(circle at 12% 12%,rgba(56,189,248,.10),transparent 23%),radial-gradient(circle at 88% 22%,rgba(139,92,246,.09),transparent 24%),linear-gradient(180deg,#f7fcff 0%,#f2f7ff 48%,#fbf8ff 100%)!important}
+.section{position:relative;isolation:isolate}
+.section::before{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;top:8px;bottom:8px;border-radius:34px;background:linear-gradient(135deg,rgba(224,247,255,.62),rgba(239,235,255,.55));border:1px solid rgba(167,211,242,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);pointer-events:none}
+.section-head h2{color:#294a73!important;text-shadow:0 2px 10px rgba(79,70,229,.07)}
+.section-head p{color:#64748b!important}
+.home-destinations .card,.card,.destination-card,.detail-panel,.booking-card,.profile-card,.contact-card,.about-card,.content-card,.ticket,.form-card{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,248,255,.88) 55%,rgba(246,241,255,.91))!important;border:1px solid rgba(161,205,236,.52)!important;box-shadow:0 12px 32px rgba(58,104,161,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;backdrop-filter:blur(8px)}
+.home-destinations .card::before,.card::before,.destination-card::before,.detail-panel::before,.booking-card::before,.profile-card::before,.contact-card::before,.about-card::before,.content-card::before,.ticket::before,.form-card::before{content:"";position:absolute;pointer-events:none;width:110px;height:110px;right:-35px;top:-42px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.20),transparent 68%);animation:jxSoftOrb 7s ease-in-out infinite}
+.home-destinations .card{overflow:hidden}
+.home-destinations .card-body{background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(245,249,255,.76))!important}
+.home-destinations .card:hover,.card:hover,.destination-card:hover,.detail-panel:hover,.booking-card:hover,.profile-card:hover,.contact-card:hover,.about-card:hover,.content-card:hover,.ticket:hover,.form-card:hover{background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(231,247,255,.94) 55%,rgba(243,235,255,.96))!important;box-shadow:0 24px 58px rgba(70,103,173,.16),inset 0 1px 0 rgba(255,255,255,1)!important}
+.custom-trip-cta{background:linear-gradient(120deg,#e5f8ff 0%,#e9edff 52%,#f2e8ff 100%)!important;border:1px solid rgba(142,180,235,.45)!important;box-shadow:0 18px 45px rgba(86,96,180,.12),inset 0 1px 0 rgba(255,255,255,.9)!important}
+.custom-trip-cta::after{content:"";position:absolute;left:-60px;bottom:-100px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.18),transparent 68%);animation:jxSoftOrb2 8s ease-in-out infinite}
+.search-box input,.form-card input,.form-card select,.form-card textarea{background:linear-gradient(135deg,#ffffff,#f5f9ff)!important;border:1px solid #cfe3f4!important}
+.form-card,.contact-card,.about-card{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(238,248,255,.91),rgba(246,239,255,.9))!important}
+.navbar{box-shadow:0 7px 25px rgba(45,76,120,.10)!important}
+.footer{box-shadow:0 -10px 30px rgba(55,72,130,.08)}
+@keyframes jxSoftOrb{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-16px,14px,0) scale(1.12)}}
+@keyframes jxSoftOrb2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(38px,-18px) scale(1.12)}}
+
+
+
+/* ===== PREMIUM MOTION SURFACES: replace flat white areas with the existing blue/purple UI ===== */
+:root{
+  --jx-motion-surface:linear-gradient(135deg,rgba(224,246,255,.94),rgba(232,235,255,.92) 55%,rgba(244,232,255,.94));
+  --jx-motion-border:rgba(135,174,231,.48);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(56,189,248,.13),transparent 30%),
+    radial-gradient(ellipse at 88% 28%,rgba(139,92,246,.12),transparent 32%),
+    radial-gradient(ellipse at 52% 100%,rgba(129,140,248,.10),transparent 35%),
+    linear-gradient(135deg,#f0f8ff,#f2f2ff 55%,#fbf2ff)!important;
+  background-size:140% 140%;
+  animation:jxAmbientBg 18s ease-in-out infinite alternate;
+}
+.card,.destination-card,.detail-panel,.booking-card,.profile-card,.contact-card,
+.about-card,.content-card,.ticket,.form-card,.auth-card,.booking-summary,
+.payment-card,.dashboard-card,.custom-trip-cta,.home-destinations .card-body{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:var(--jx-motion-surface)!important;
+  border:1px solid var(--jx-motion-border)!important;
+  box-shadow:0 12px 34px rgba(70,103,173,.10),inset 0 1px 0 rgba(255,255,255,.72)!important;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease,background .35s ease!important;
+}
+.card::before,.destination-card::before,.detail-panel::before,.booking-card::before,
+.profile-card::before,.contact-card::before,.about-card::before,.content-card::before,
+.ticket::before,.form-card::before,.auth-card::before,.booking-summary::before,
+.payment-card::before,.dashboard-card::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.38) 45%,transparent 70%);
+  background-size:220% 100%;opacity:.55;animation:jxSurfaceShimmer 9s ease-in-out infinite;
+}
+.card:hover,.destination-card:hover,.detail-panel:hover,.booking-card:hover,
+.profile-card:hover,.contact-card:hover,.about-card:hover,.content-card:hover,
+.ticket:hover,.form-card:hover,.auth-card:hover,.booking-summary:hover,
+.payment-card:hover,.dashboard-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(99,102,241,.48)!important;
+  box-shadow:0 20px 48px rgba(70,103,173,.17),inset 0 1px 0 rgba(255,255,255,.85)!important;
+}
+input,select,textarea,.search-box input,.form-card input,.form-card select,.form-card textarea{
+  background:linear-gradient(135deg,rgba(238,248,255,.98),rgba(244,240,255,.96))!important;
+  border-color:rgba(135,174,231,.58)!important;
+  transition:box-shadow .25s ease,transform .25s ease,border-color .25s ease,background .25s ease!important;
+}
+input:focus,select:focus,textarea:focus{
+  background:linear-gradient(135deg,#e7f7ff,#eeeaff)!important;
+  border-color:#8b83ed!important;
+  box-shadow:0 0 0 4px rgba(99,102,241,.12),0 8px 22px rgba(59,130,246,.10)!important;
+}
+img,.destination-card img,.home-destinations img,.detail-main-image img,.gallery img{
+  transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .4s ease,box-shadow .4s ease!important;
+}
+a img:hover,.card:hover img,.destination-card:hover img,.home-destinations .card:hover img,
+.detail-main-image:hover img,.gallery img:hover{
+  transform:scale(1.045);
+  filter:saturate(1.08) contrast(1.02);
+}
+button,.btn,.auth-submit{
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease!important;
+}
+button:hover,.btn:hover,.auth-submit:hover{filter:saturate(1.08);box-shadow:0 10px 25px rgba(79,70,229,.16)}
+@keyframes jxAmbientBg{0%{background-position:0% 0%,100% 15%,45% 100%,0% 50%}100%{background-position:20% 20%,75% 35%,60% 85%,100% 50%}}
+@keyframes jxSurfaceShimmer{0%,20%{background-position:180% 0}75%,100%{background-position:-80% 0}}
+@media(prefers-reduced-motion:reduce){
+ body{animation:none!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+
+/* ===== JOURNEYX ALL-PAGES VIBRANT MOTION UPDATE ===== */
+:root{--jx-night:#101b43;--jx-indigo:#5145cd;--jx-violet:#8b5cf6;--jx-cyan:#38c8f2;--jx-pink:#f472b6;--jx-mint:#2dd4bf}
+html{scroll-behavior:smooth}
+body,#root{background:radial-gradient(ellipse at 5% 8%,rgba(139,92,246,.14),transparent 30%),radial-gradient(ellipse at 95% 28%,rgba(56,200,242,.13),transparent 27%),linear-gradient(135deg,#f3f5ff 0%,#eef8ff 48%,#fff2fa 100%)!important;background-attachment:fixed!important}
+@keyframes jxAurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes jxFloatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes jxReveal{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes jxShine{0%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+.page,.section,.form-page,.content,.custom-trip-page,.dashboard-page,.about-page,.contact-page{animation:jxReveal .55s cubic-bezier(.2,.75,.25,1) both}
+.section:not(.hero){position:relative}
+.section-head h2,.page-title h1,.custom-hero h1{background:linear-gradient(100deg,#243b83,#6247d6 48%,#087fba);background-clip:text;-webkit-background-clip:text;color:transparent}
+.card,.destination-card,.detail-panel,.form-card,.contact-card,.about-card,.booking-card,.profile-card,.trip-card,.price-card,.ticket,.content-card,.table-card,.stat-card,.dashboard-card{border:1px solid rgba(99,102,241,.19)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(242,246,255,.77))!important;box-shadow:0 16px 44px rgba(45,55,130,.10)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease!important}
+.card:hover,.destination-card:hover,.detail-panel:hover,.form-card:hover,.contact-card:hover,.about-card:hover,.booking-card:hover,.profile-card:hover,.trip-card:hover,.price-card:hover,.ticket:hover,.content-card:hover,.table-card:hover,.stat-card:hover,.dashboard-card:hover{transform:translateY(-6px)!important;border-color:rgba(139,92,246,.45)!important;box-shadow:0 24px 55px rgba(80,70,180,.19)!important}
+.card img,.destination-card img,.select-card img,.hotel-card img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.card:hover img,.destination-card:hover img,.select-card:hover img,.hotel-card:hover img{transform:scale(1.045);filter:saturate(1.12)}
+button,.primary,.outline,.primary-btn,.auth-submit,.detail-button,.navlinks button,.nav-auth button,.pay-option,.select-card,.hotel-card,.transport-card,.activity-card{transition:transform .22s ease,box-shadow .25s ease,filter .25s ease,border-color .25s ease!important}
+button:hover,.primary:hover,.primary-btn:hover,.auth-submit:hover,.detail-button:hover,.navlinks button:hover,.nav-auth button:hover{filter:saturate(1.12);transform:translateY(-2px)}
+button:active,.primary:active,.outline:active{transform:scale(.975)}
+.primary,.primary-btn,.auth-submit,.detail-button,.search-box button,.custom-trip-cta button{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#2563eb,#6554dd 48%,#a855f7)!important;color:#fff!important;border:0!important;box-shadow:0 12px 26px rgba(91,77,213,.25)!important}
+.primary::after,.primary-btn::after,.auth-submit::after,.detail-button::after,.search-box button::after,.custom-trip-cta button::after{content:"";position:absolute;top:-30%;left:0;width:32%;height:160%;background:rgba(255,255,255,.3);transform:translateX(-160%) skewX(-18deg);pointer-events:none}
+.primary:hover::after,.primary-btn:hover::after,.auth-submit:hover::after,.detail-button:hover::after,.search-box button:hover::after,.custom-trip-cta button:hover::after{animation:jxShine .8s ease}
+input,textarea,select{border-radius:12px!important;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease!important}
+input:focus,textarea:focus,select:focus{border-color:#8b5cf6!important;box-shadow:0 0 0 4px rgba(139,92,246,.15)!important;background:#fff!important;outline:none}
+/* Home page: stronger color and layered destination sections */
+.hero{min-height:540px!important;background-image:linear-gradient(105deg,rgba(7,18,54,.86),rgba(55,38,125,.54) 54%,rgba(8,100,137,.24)),url("./assets/maldives-bg.png")!important;background-position:center!important;background-size:cover!important}
+.hero:before{background:radial-gradient(circle at 82% 20%,rgba(56,200,242,.3),transparent 25%),radial-gradient(circle at 68% 82%,rgba(167,139,250,.28),transparent 28%)!important;animation:jxAurora 12s ease infinite;background-size:200% 200%!important}
+.hero-content h1 span{color:#7deaff!important;text-shadow:0 0 28px rgba(56,200,242,.25)}
+.home-destinations .card{overflow:hidden!important;background:linear-gradient(145deg,#fff,rgba(235,240,255,.94))!important}
+.home-destinations .card-body{background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(239,243,255,.95))!important}
+.custom-trip-cta{position:relative;overflow:hidden;margin:28px auto!important;width:min(1240px,calc(100% - 36px));padding:30px clamp(20px,4vw,42px)!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:26px!important;background:linear-gradient(115deg,#15285c,#4c3eaa 52%,#087f9b)!important;color:#fff!important;box-shadow:0 22px 55px rgba(47,54,140,.22)!important}
+.custom-trip-cta:after{content:"✦";position:absolute;right:7%;top:-25px;font-size:140px;color:rgba(255,255,255,.1);animation:jxFloatSoft 5s ease-in-out infinite;pointer-events:none}
+.custom-trip-cta h2,.custom-trip-cta p{color:#fff!important;position:relative;z-index:1}.custom-trip-cta button{z-index:1}
+/* Custom trip builder: make each step feel like a premium travel planner */
+.custom-trip-page{background:radial-gradient(circle at 5% 10%,rgba(139,92,246,.12),transparent 25%),radial-gradient(circle at 95% 45%,rgba(56,200,242,.12),transparent 25%);border-radius:24px}
+.custom-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#111d49 0%,#37368d 48%,#087f9b 100%)!important;box-shadow:0 22px 55px rgba(35,48,125,.24)!important}
+.custom-hero:after{content:"✈";position:absolute;right:9%;bottom:-35px;font-size:160px;color:rgba(255,255,255,.09);transform:rotate(-12deg);animation:jxFloatSoft 6s ease-in-out infinite;pointer-events:none}
+.trip-progress{gap:10px!important}.progress-item{border:1px solid rgba(99,102,241,.13)!important;background:linear-gradient(135deg,#fff,#eef3ff)!important;box-shadow:0 8px 20px rgba(68,76,150,.07);transition:transform .25s ease,box-shadow .25s ease!important}.progress-item:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(99,102,241,.13)}.progress-item.current{background:linear-gradient(120deg,#e4f8ff,#eee7ff)!important;color:#4c42b7!important;border-color:#b9c8ff!important}.progress-item.current span,.progress-item.done span{background:linear-gradient(135deg,#2585e8,#8058e8)!important;box-shadow:0 5px 13px rgba(99,102,241,.22)}
+.trip-card,.price-card{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(240,243,255,.91))!important}.select-card,.hotel-card,.transport-card,.activity-card{overflow:hidden!important;border-color:rgba(99,102,241,.18)!important;background:linear-gradient(145deg,#fff,#f3f5ff)!important;box-shadow:0 10px 28px rgba(53,63,135,.08)}.select-card:hover,.hotel-card:hover,.transport-card:hover,.activity-card:hover{transform:translateY(-5px)!important;border-color:#8b5cf6!important;box-shadow:0 18px 35px rgba(99,102,241,.18)!important}
+/* Navbar and footer */
+.navbar{box-shadow:0 8px 28px rgba(35,44,117,.13)!important}.navbar:after{background:linear-gradient(90deg,#38c8f2,#6366f1,#d946ef,#38c8f2)!important;background-size:250% 100%!important}
+.footer{position:relative;overflow:hidden;background:linear-gradient(120deg,#111d49,#34358b 55%,#6d28a5)!important;color:#fff!important}.footer:after{content:"";position:absolute;right:-90px;top:-120px;width:300px;height:300px;border-radius:50%;background:rgba(56,200,242,.12);filter:blur(10px);animation:jxFloatSoft 7s ease-in-out infinite;pointer-events:none}
+@media(max-width:700px){.hero{min-height:480px!important}.custom-trip-cta{width:calc(100% - 24px);margin:18px auto!important}.custom-hero{padding:22px!important;display:block!important}.custom-hero h1{font-size:clamp(30px,8vw,42px)!important}.trip-progress{grid-template-columns:repeat(2,minmax(0,1fr))!important}.selection-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* JourneyX user panel: pastel travel palette, no dark blocks or plain-white surfaces */
+:root{--jx-surface-a:#e4f5ff;--jx-surface-b:#eee8ff;--jx-surface-c:#ffeaf4;--jx-line:#b8d9f2;--jx-text:#304d7d}
+html,body,#root{background:radial-gradient(ellipse at 8% 12%,rgba(91,190,239,.24),transparent 31%),radial-gradient(ellipse at 90% 28%,rgba(172,145,245,.22),transparent 30%),radial-gradient(ellipse at 55% 95%,rgba(255,174,210,.20),transparent 34%),linear-gradient(135deg,#e7f6ff 0%,#eeeaff 52%,#ffedf5 100%)!important;background-attachment:fixed!important;color:var(--jx-text)!important}
+main,.page,.section,.content,.custom-trip-page,.form-page,.profile-page,.booking-page,.payment-page,.about-page,.contact-page{background-color:transparent!important}
+.card,.destination-card,.detail-panel,.form-card,.contact-card,.about-card,.booking-card,.profile-card,.trip-card,.price-card,.ticket,.content-card,.table-card,.stat-card,.dashboard-card,.select-card,.hotel-card,.transport-card,.activity-card,.booking-summary,.payment-card{background:linear-gradient(145deg,rgba(222,243,255,.97),rgba(235,230,255,.96) 58%,rgba(255,231,243,.95))!important;border-color:#bfd8f1!important;box-shadow:0 15px 36px rgba(83,111,178,.13)!important}
+input,textarea,select{background:linear-gradient(135deg,#e2f4ff,#eee9ff)!important;color:#30466d!important;border-color:#bfd5ef!important}
+input:focus,textarea:focus,select:focus{background:linear-gradient(135deg,#d9f0ff,#e8e0ff)!important}
+.navbar{background:linear-gradient(100deg,rgba(220,243,255,.97),rgba(235,229,255,.97),rgba(255,231,244,.97))!important;border-color:#c4dff2!important}
+.navbar .logo,.navlinks button,.nav-auth button{background:linear-gradient(135deg,#d8f1ff,#e9e2ff 65%,#ffe4f0)!important}
+.hero{background-image:linear-gradient(105deg,rgba(56,157,206,.45),rgba(130,112,214,.38) 54%,rgba(238,135,185,.28)),url("./assets/maldives-bg.png")!important;background-position:center!important;background-size:cover!important}
+.hero-content h1,.hero-content h2,.hero-content p{ text-shadow:0 2px 10px rgba(45,70,120,.25)!important }
+.custom-trip-cta,.custom-hero{background:linear-gradient(115deg,#bfeaff 0%,#d7d1ff 52%,#ffd8e9 100%)!important;color:#344d7b!important;border:1px solid #b9d4f1!important;box-shadow:0 18px 42px rgba(85,105,176,.16)!important}
+.custom-trip-cta h2,.custom-trip-cta p,.custom-hero h1,.custom-hero p,.custom-hero label{color:#304875!important;text-shadow:none!important}
+.footer{background:linear-gradient(120deg,#cdeeff,#dcd7ff 55%,#ffdcec)!important;color:#304a77!important;border-top:1px solid #b9d8f0!important}
+.footer a,.footer button{color:#3e5b91!important}
+.home-destinations .card,.home-destinations .card-body{background:linear-gradient(145deg,#dff3ff,#eae5ff 60%,#ffe8f2)!important}
+.progress-item{background:linear-gradient(135deg,#dff3ff,#e9e4ff,#ffeaf4)!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* ===== FINAL USER-PANEL BUTTON FIX: SOFT PASTEL, NEVER DARK ===== */
+:root{
+  --jx-btn-text:#35517f;
+  --jx-btn-border:#b9d5f0;
+  --jx-btn-shadow:0 8px 20px rgba(104,119,194,.16);
+}
+/* Normalize all action buttons across every user page. Keep the original page photos and hero image unchanged. */
+button,
+button.primary,button.primary-btn,button.auth-submit,button.detail-button,
+button.search-box, .search-box button,button.custom-trip-btn,button.cta-button,
+button.submit-btn,button.action-btn,button.book-btn,button.continue-btn,
+button.confirm-btn,button.pay-option,button.hotel-view,button.hotel-select,
+.trip-actions button,.custom-trip-cta button,.simple-form button,.success button,
+.trip-item button,.actions button,.topbar button,.forgot-bottom button{
+  color:var(--jx-btn-text)!important;
+  background:linear-gradient(120deg,#dff4ff 0%,#e8e7ff 55%,#ffe5f1 100%)!important;
+  border:1px solid var(--jx-btn-border)!important;
+  border-radius:12px!important;
+  box-shadow:var(--jx-btn-shadow)!important;
+  font-weight:700!important;
+  text-shadow:none!important;
+  transition:transform .24s ease,box-shadow .24s ease,background .3s ease,border-color .24s ease,color .24s ease!important;
+  position:relative;
+}
+button:hover,
+button.primary:hover,button.primary-btn:hover,button.auth-submit:hover,
+button.detail-button:hover,.search-box button:hover,button.custom-trip-btn:hover,
+button.cta-button:hover,button.submit-btn:hover,button.action-btn:hover,
+button.book-btn:hover,button.continue-btn:hover,button.confirm-btn:hover,
+button.pay-option:hover,button.hotel-view:hover,button.hotel-select:hover,
+.trip-actions button:hover,.custom-trip-cta button:hover,.simple-form button:hover,
+.success button:hover,.trip-item button:hover,.actions button:hover,.topbar button:hover{
+  color:#304a8a!important;
+  background:linear-gradient(120deg,#cceeff 0%,#dcdcff 55%,#ffd7e9 100%)!important;
+  border-color:#9fbfe9!important;
+  transform:translateY(-3px)!important;
+  box-shadow:0 14px 26px rgba(104,119,194,.22)!important;
+  filter:none!important;
+}
+button:active,.trip-actions button:active,.custom-trip-cta button:active{
+  transform:translateY(0) scale(.98)!important;
+}
+/* Keep destructive actions readable but softly coloured, not black/dark. */
+button.danger,button.delete-btn,button.cancel-btn,.danger button{
+  color:#9b4c69!important;
+  background:linear-gradient(120deg,#ffe8ef,#f5e6ff)!important;
+  border-color:#efbfd3!important;
+}
+/* Soft animated shine on key call-to-action buttons. */
+button.primary::after,button.primary-btn::after,button.auth-submit::after,
+button.detail-button::after,.search-box button::after,.custom-trip-cta button::after{
+  content:"";position:absolute;top:-25%;left:-45%;width:30%;height:150%;
+  background:rgba(255,255,255,.55);transform:skewX(-20deg);pointer-events:none;
+}
+button.primary:hover::after,button.primary-btn:hover::after,button.auth-submit:hover::after,
+button.detail-button:hover::after,.search-box button:hover::after,.custom-trip-cta button:hover::after{
+  animation:jxPastelButtonShine .75s ease;
+}
+@keyframes jxPastelButtonShine{from{left:-45%}to{left:125%}}
+/* Custom Trip CTA remains pastel too, including its Create button. */
+.custom-trip-cta{background:linear-gradient(115deg,#cceeff 0%,#ded7ff 52%,#ffdce9 100%)!important;color:#304875!important}
+.custom-trip-cta h2,.custom-trip-cta p{color:#304875!important}
+@media(prefers-reduced-motion:reduce){button,button::after{animation:none!important;transition:none!important}}

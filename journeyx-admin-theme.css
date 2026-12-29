@@ -1,0 +1,164 @@
+/* JourneyX Admin Light Travel Theme - final UI overrides */
+:root{--a-sky:#38bdf8;--a-blue:#3b82f6;--a-indigo:#6366f1;--a-purple:#8b5cf6;--a-ink:#263a5b;--a-muted:#667892;--a-soft:#f4faff;--a-border:#cfe5f6}
+*{box-sizing:border-box}
+html,body,#root{font-family:"Times New Roman",Times,serif!important;background:linear-gradient(180deg,#fbfdff,#f4f8ff,#fbf8ff)!important;color:var(--a-ink)!important;font-size:16px}
+button,input,select,textarea{font-family:"Times New Roman",Times,serif!important;font-size:16px!important}
+@keyframes aEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes aGradient{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.content>*{animation:aEnter .5s ease both}
+
+/* light sidebar */
+.sidebar{background:linear-gradient(180deg,#eef8ff 0%,#eef4ff 52%,#f4efff 100%)!important;color:#2f4c7b!important;border-right:1px solid #cfe3f5!important;box-shadow:7px 0 24px rgba(59,130,246,.07)!important}
+.brand{font-family:"Times New Roman",Times,serif!important;color:#2e5ba1!important;font-size:22px!important}.brand span{color:#7b52c9!important}
+.nav-btn{color:#4b6281!important;background:transparent!important;border:1px solid transparent!important;border-radius:10px!important;transition:transform .2s ease,background .2s ease,box-shadow .2s ease,color .2s ease!important}
+.nav-btn:hover{background:#e2f4ff!important;color:#285ca8!important;transform:translateX(4px);box-shadow:0 7px 16px rgba(59,130,246,.09)}
+.nav-btn.active{color:#2f5cac!important;background:linear-gradient(135deg,#dff4ff,#ebe6ff)!important;border-color:#c8def5!important;box-shadow:0 9px 22px rgba(99,102,241,.12)!important}
+
+.topbar{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #dceaf5!important;box-shadow:0 6px 24px rgba(59,130,246,.07)!important;backdrop-filter:blur(14px)!important}
+.page-title h1,.stat-number{font-family:"Times New Roman",Times,serif!important;color:#294a7b!important}
+
+.stat-card,.table-card,.form-card,.report-card{background:#fff!important;border:1px solid #d5e8f7!important;box-shadow:0 10px 30px rgba(59,130,246,.07)!important;border-radius:15px!important;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important}
+.stat-card{position:relative;overflow:hidden}.stat-card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#38bdf8,#3b82f6,#8b5cf6,#38bdf8);background-size:250% 100%;animation:aGradient 6s ease infinite}
+.stat-card:hover,.table-card:hover,.form-card:hover,.report-card:hover{transform:translateY(-5px)!important;box-shadow:0 18px 38px rgba(59,130,246,.13)!important;border-color:#b8dcf3!important}
+
+/* all admin buttons light, readable */
+.primary,.secondary,.danger,.quick,.admin-btn{font-family:"Times New Roman",Times,serif!important;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease,color .2s ease!important}
+.primary{color:#3158a7!important;background:linear-gradient(135deg,#dff4ff,#e9e5ff)!important;border:1px solid #c6def5!important;box-shadow:0 8px 20px rgba(59,130,246,.11)!important}
+.secondary,.quick,.admin-btn{color:#3f5f94!important;background:#f7fcff!important;border:1px solid #c9e1f2!important}
+.danger{color:#b65b69!important;background:#fff1f3!important;border:1px solid #f2ccd5!important}
+.primary:hover,.secondary:hover,.danger:hover,.quick:hover,.admin-btn:hover{transform:translateY(-3px)!important;box-shadow:0 10px 22px rgba(59,130,246,.12)!important}
+.primary:active,.secondary:active,.danger:active,.quick:active,.admin-btn:active{transform:scale(.97)!important}
+
+/* tables */
+th{font-family:"Times New Roman",Times,serif!important;color:#496486!important;background:#f2f9ff!important;font-size:16px!important}
+td{font-family:"Times New Roman",Times,serif!important;color:#344a68!important;font-size:16px!important}
+tr{transition:background .2s ease,transform .2s ease}tr:hover td{background:#f6fbff!important}
+
+/* inputs: cursor hover animation */
+.field input,.field select,.field textarea,.login-form input{font-family:"Times New Roman",Times,serif!important;font-size:16px!important;background:#fff!important;color:#263a5b!important;border:1px solid #cbdfee!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+.field input:hover,.field select:hover,.field textarea:hover,.login-form input:hover{border-color:#8ac9ef!important;transform:translateY(-1px);box-shadow:0 7px 17px rgba(59,130,246,.09)!important}
+.field input:focus,.field select:focus,.field textarea:focus,.login-form input:focus{border-color:#7b74ed!important;outline:none!important;transform:translateY(-1px);box-shadow:0 0 0 4px rgba(99,102,241,.11),0 9px 20px rgba(99,102,241,.10)!important}
+
+/* login light */
+.login-page{background:radial-gradient(circle at 15% 20%,rgba(56,189,248,.22),transparent 25%),radial-gradient(circle at 85% 80%,rgba(139,92,246,.18),transparent 25%),linear-gradient(135deg,#effaff,#f1f3ff,#faf4ff)!important}
+.login-box{background:rgba(255,255,255,.97)!important;border:1px solid #d2e6f5!important;box-shadow:0 25px 65px rgba(59,130,246,.14)!important;color:#263a5b!important}
+.login-logo{font-family:"Times New Roman",Times,serif!important;color:#315fa6!important}.login-logo span{color:#7a4fc4!important}
+.login-btn{color:#3158a7!important;background:linear-gradient(135deg,#dff4ff,#ebe5ff)!important;border:1px solid #c8ddf3!important;box-shadow:0 8px 20px rgba(59,130,246,.11)!important}
+.login-btn:hover{transform:translateY(-3px)!important;box-shadow:0 12px 26px rgba(99,102,241,.15)!important}
+.demo{background:#eef8ff!important;color:#4e6787!important}
+
+@media(max-width:760px){.content{padding:18px}.sidebar{box-shadow:5px 0 20px rgba(59,130,246,.12)!important}}
+
+/* FINAL ADMIN BUTTON OVERRIDES */
+button,.primary,.secondary,.danger,.quick,.admin-btn,.action-btn,.view-btn,.edit-btn,.update-btn,.add-btn,.confirm-btn,.cancel-btn,.delete-btn{font-family:"Times New Roman",Times,serif!important;font-size:16px!important}
+.primary,.secondary,.quick,.admin-btn,.action-btn,.view-btn,.edit-btn,.update-btn,.add-btn,.confirm-btn{color:#315b91!important;background:linear-gradient(135deg,#e6f8ff,#e8ecff 58%,#f1e8ff)!important;border:1px solid #c4ddf3!important;box-shadow:0 8px 20px rgba(59,130,246,.10)!important}
+.danger,.cancel-btn,.delete-btn{color:#a55a6a!important;background:#fff1f4!important;border:1px solid #efcbd5!important}
+.primary:hover,.secondary:hover,.quick:hover,.admin-btn:hover,.action-btn:hover,.view-btn:hover,.edit-btn:hover,.update-btn:hover,.add-btn:hover,.confirm-btn:hover,.danger:hover,.cancel-btn:hover,.delete-btn:hover{transform:translateY(-3px)!important;box-shadow:0 13px 26px rgba(79,70,229,.13)!important}
+
+/* ===== ADMIN LOGIN FINAL GLASS FIX ===== */
+.admin-login-auth .admin-form-card{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.34)!important;box-shadow:0 28px 70px rgba(5,25,60,.25),inset 0 1px 0 rgba(255,255,255,.22)!important;backdrop-filter:blur(10px) saturate(125%)!important;-webkit-backdrop-filter:blur(10px) saturate(125%)!important}
+.admin-login-auth .admin-login-form,.admin-login-auth .admin-field{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+
+
+
+/* ===== ADMIN PREMIUM MOTION UI: no flat blank-white panels ===== */
+:root{--a-motion-surface:linear-gradient(135deg,rgba(226,246,255,.96),rgba(232,235,255,.95) 55%,rgba(245,233,255,.96));--a-motion-border:rgba(133,174,231,.52)}
+body{
+ background:radial-gradient(ellipse at 10% 5%,rgba(56,189,248,.15),transparent 28%),
+ radial-gradient(ellipse at 92% 30%,rgba(139,92,246,.13),transparent 30%),
+ linear-gradient(135deg,#edf8ff,#f1f2ff 55%,#faf1ff)!important;
+ background-size:140% 140%;animation:aAmbientMotion 18s ease-in-out infinite alternate;
+}
+.topbar{background:linear-gradient(110deg,rgba(224,246,255,.92),rgba(235,235,255,.92),rgba(247,235,255,.92))!important}
+.stat-card,.table-card,.form-card,.report-card,.quick,.login-box,
+[class*="panel"],[class*="modal"]{
+ background:var(--a-motion-surface)!important;
+ border:1px solid var(--a-motion-border)!important;
+ box-shadow:0 12px 34px rgba(70,103,173,.11),inset 0 1px 0 rgba(255,255,255,.75)!important;
+ transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease!important;
+}
+.stat-card,.table-card,.form-card,.report-card,.login-box{position:relative;overflow:hidden}
+.stat-card::after,.table-card::after,.form-card::after,.report-card::after,.login-box::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.38) 45%,transparent 70%);
+ background-size:220% 100%;animation:aPanelShimmer 9s ease-in-out infinite;
+}
+.stat-card:hover,.table-card:hover,.form-card:hover,.report-card:hover,.quick:hover{
+ transform:translateY(-5px)!important;border-color:rgba(99,102,241,.52)!important;
+ box-shadow:0 20px 45px rgba(70,103,173,.17)!important;
+}
+.field input,.field select,.field textarea,.login-form input,
+input:not([type="file"]),select,textarea{
+ background:linear-gradient(135deg,rgba(239,248,255,.98),rgba(244,240,255,.97))!important;
+ border-color:rgba(133,174,231,.58)!important;
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;
+}
+.field input:focus,.field select:focus,.field textarea:focus,.login-form input:focus,
+input:not([type="file"]):focus,select:focus,textarea:focus{
+ background:linear-gradient(135deg,#e5f6ff,#eeeaff)!important;
+ border-color:#8b83ed!important;
+ box-shadow:0 0 0 4px rgba(99,102,241,.12),0 8px 20px rgba(59,130,246,.10)!important;
+}
+img{transition:transform .5s cubic-bezier(.2,.75,.25,1),filter .35s ease,box-shadow .35s ease!important}
+img:hover{transform:scale(1.045);filter:saturate(1.08) contrast(1.02)}
+button,.primary,.secondary,.danger,.quick,.admin-btn{
+ transition:transform .22s ease,box-shadow .22s ease,filter .22s ease!important;
+}
+button:hover,.primary:hover,.secondary:hover,.danger:hover,.quick:hover,.admin-btn:hover{
+ filter:saturate(1.08);box-shadow:0 11px 24px rgba(79,70,229,.15)!important;
+}
+@keyframes aAmbientMotion{0%{background-position:0% 0%,100% 15%,0% 50%}100%{background-position:20% 20%,75% 35%,100% 50%}}
+@keyframes aPanelShimmer{0%,20%{background-position:180% 0}75%,100%{background-position:-80% 0}}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* ===== JOURNEYX ADMIN: PREMIUM ANIMATED UI FOR EVERY PAGE ===== */
+:root{--a-indigo:#5145cd;--a-violet:#8b5cf6;--a-cyan:#38c8f2;--a-pink:#ec4899;--a-ink:#202c55}
+html{scroll-behavior:smooth}
+html,body,#root{background:radial-gradient(ellipse at 92% 4%,rgba(139,92,246,.15),transparent 28%),radial-gradient(ellipse at 60% 92%,rgba(56,200,242,.13),transparent 30%),linear-gradient(135deg,#f0f4ff,#f2faff 48%,#fff2fa)!important;color:var(--a-ink)!important}
+@keyframes adminReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes adminGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes adminGlow{0%,100%{box-shadow:0 10px 26px rgba(79,70,229,.09)}50%{box-shadow:0 16px 38px rgba(139,92,246,.18)}}
+@keyframes adminShine{0%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+.content>*{animation:adminReveal .5s cubic-bezier(.2,.75,.25,1) both}
+.content{background:radial-gradient(ellipse at 100% 0%,rgba(139,92,246,.07),transparent 35%);min-height:calc(100vh - 76px)}
+.page-title h1{background:linear-gradient(100deg,#24408c,#654bd8 55%,#087fba);background-clip:text;-webkit-background-clip:text;color:transparent}
+/* Sidebar: richer contrast with animated color rail */
+.sidebar{background:linear-gradient(160deg,#111a42 0%,#29266f 48%,#3b1d69 100%)!important;color:#fff!important;border-right:1px solid rgba(255,255,255,.12)!important;box-shadow:10px 0 35px rgba(35,35,105,.20)!important;overflow:hidden}
+.sidebar:after{content:"";position:absolute;left:-80px;bottom:-110px;width:250px;height:250px;border-radius:50%;background:rgba(56,200,242,.14);filter:blur(15px);animation:adminGlow 7s ease-in-out infinite;pointer-events:none}
+.brand{color:#fff!important;position:relative;z-index:1}.brand span{color:#67e8f9!important}.brand small{color:#c2c8f7!important}
+.nav-title{color:#a8b4f4!important}.nav-btn{position:relative;z-index:1;color:#d9defb!important;border:1px solid transparent!important;border-radius:12px!important;transition:transform .22s ease,background .22s ease,box-shadow .22s ease!important}
+.nav-btn:hover{background:rgba(255,255,255,.12)!important;color:#fff!important;transform:translateX(5px)!important;box-shadow:0 8px 20px rgba(5,10,40,.18)!important}
+.nav-btn.active{background:linear-gradient(110deg,#258bdc,#6257dd 58%,#9b4ed0)!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important;box-shadow:0 10px 24px rgba(48,91,220,.3)!important}
+.topbar{background:rgba(255,255,255,.84)!important;backdrop-filter:blur(18px)!important;border-bottom:1px solid rgba(160,175,230,.38)!important;box-shadow:0 6px 25px rgba(54,64,130,.05)}
+.card,.stat-card,.table-card,.content-card,.panel,.form-card,.report-card,.trip-card,.modal-content,[class*="stat"],[class*="panel"],[class*="card"]{border:1px solid rgba(99,102,241,.18)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(239,243,255,.83))!important;box-shadow:0 14px 38px rgba(47,58,130,.09)!important;backdrop-filter:blur(14px);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease!important}
+.card:hover,.stat-card:hover,.table-card:hover,.content-card:hover,.panel:hover,.form-card:hover,.report-card:hover,.trip-card:hover,[class*="stat"]:hover,[class*="panel"]:hover,[class*="card"]:hover{border-color:rgba(139,92,246,.4)!important;box-shadow:0 22px 48px rgba(79,70,180,.15)!important}
+button,.primary,.btn,.nav-btn{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease!important}
+button:hover,.primary:hover,.btn:hover{filter:saturate(1.1);transform:translateY(-2px)}
+.primary,.btn-primary,.submit-btn{position:relative;overflow:hidden;background:linear-gradient(110deg,#2563eb,#6254d9 50%,#9333ea)!important;color:#fff!important;border:0!important;box-shadow:0 10px 24px rgba(79,70,229,.22)!important}
+input,select,textarea{border-radius:11px!important;transition:box-shadow .2s ease,border-color .2s ease!important}input:focus,select:focus,textarea:focus{border-color:#8b5cf6!important;box-shadow:0 0 0 4px rgba(139,92,246,.14)!important;outline:none}
+table{border-collapse:separate!important;border-spacing:0!important;overflow:hidden;border-radius:14px}thead th{background:linear-gradient(110deg,#e8f2ff,#eee8ff)!important;color:#34437c!important}tbody tr{transition:background .2s ease}tbody tr:hover{background:rgba(224,231,255,.48)!important}
+.edit-overlay{backdrop-filter:blur(10px)!important;background:rgba(17,24,65,.5)!important}.edit-modal{border:1px solid rgba(255,255,255,.5)!important;border-radius:22px!important;box-shadow:0 30px 80px rgba(10,15,50,.28)!important}
+@media(max-width:760px){.content{padding:20px 14px!important}.topbar{padding:0 16px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* JourneyX admin panel: light pastel travel palette, no dark blocks or plain-white surfaces */
+:root{--a-surface-a:#e0f3ff;--a-surface-b:#e9e4ff;--a-surface-c:#ffe8f2;--a-border:#b9d7f0;--a-text:#304a75}
+html,body,#root{background:radial-gradient(ellipse at 8% 10%,rgba(74,181,231,.22),transparent 31%),radial-gradient(ellipse at 92% 25%,rgba(153,129,231,.21),transparent 30%),radial-gradient(ellipse at 50% 95%,rgba(248,154,195,.17),transparent 32%),linear-gradient(135deg,#e5f5ff 0%,#ece8ff 55%,#ffedf5 100%)!important;background-attachment:fixed!important;color:var(--a-text)!important}
+.content,.main-content,.dashboard,.page-content{background:transparent!important}
+.sidebar{background:linear-gradient(180deg,#d8f0ff 0%,#e2e5ff 54%,#fbdfee 100%)!important;color:#36517d!important;border-right:1px solid #bdd8ef!important}
+.brand,.page-title h1,.stat-number{color:#31558a!important}
+.nav-btn{color:#405b85!important}
+.nav-btn:hover,.nav-btn.active{background:linear-gradient(135deg,#c8eaff,#dcd8ff 60%,#fbd8e9)!important;color:#2e5189!important;border-color:#b6d3ee!important}
+.topbar{background:linear-gradient(110deg,rgba(211,239,255,.97),rgba(228,222,255,.97),rgba(255,225,240,.97))!important;border-color:#c2dcef!important}
+.stat-card,.table-card,.form-card,.report-card,.login-box,.quick,[class*="panel"],[class*="modal"]{background:linear-gradient(145deg,rgba(218,241,255,.98),rgba(232,226,255,.97) 58%,rgba(255,229,242,.96))!important;border:1px solid #bdd7ef!important;box-shadow:0 14px 35px rgba(78,105,170,.13)!important}
+th{background:linear-gradient(100deg,#d5edff,#e5e0ff,#fbe0ee)!important;color:#3c5984!important}
+td{background:rgba(225,241,255,.66)!important;color:#354e74!important}
+tr:hover td{background:linear-gradient(90deg,#d7efff,#e7e2ff)!important}
+.field input,.field select,.field textarea,.login-form input,input:not([type="file"]),select,textarea{background:linear-gradient(135deg,#dff2ff,#eae5ff)!important;color:#304a75!important;border-color:#bdd5ee!important}
+.field input:focus,.field select:focus,.field textarea:focus,.login-form input:focus,input:not([type="file"]):focus,select:focus,textarea:focus{background:linear-gradient(135deg,#d3edff,#e0d9ff)!important}
+.primary,.secondary,.quick,.admin-btn,.action-btn,.view-btn,.edit-btn,.update-btn,.add-btn,.confirm-btn{background:linear-gradient(110deg,#c9edff,#dcd7ff 55%,#fbd8e9)!important;color:#315487!important;border:1px solid #b9d5ef!important;box-shadow:0 9px 22px rgba(81,107,173,.13)!important}
+.danger,.cancel-btn,.delete-btn{background:linear-gradient(110deg,#ffe3ec,#f8dfff)!important;color:#92526e!important;border-color:#edc5db!important}
+.login-page{background:radial-gradient(circle at 15% 20%,rgba(56,189,248,.27),transparent 25%),radial-gradient(circle at 85% 80%,rgba(215,153,235,.28),transparent 25%),linear-gradient(135deg,#dff3ff,#e7e1ff,#ffe5f1)!important}
+.login-box{background:linear-gradient(145deg,#dff2ff,#e8e1ff 58%,#ffe7f1)!important;color:#304a75!important}
+.demo{background:#d9efff!important;color:#49658c!important}
